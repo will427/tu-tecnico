@@ -32,7 +32,6 @@ class guardarRegistroUsuarioRequest extends FormRequest
         ];
     }
 
-    #[Override]
     public function messages()
     {
         return [

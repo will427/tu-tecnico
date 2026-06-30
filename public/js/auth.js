@@ -46,21 +46,27 @@ userTypeBtns.addEventListener('change', function(e)
     function iniciarSesion(event)
     {
     const formLogin = document.getElementById('formLogin');
-    const formDate = new FormData(formLogin);
+    const formData = new FormData(formLogin);
     fetch(formLogin.getAttribute('action'),{
         method: 'POST',
         headers:{
             'X-CSRF-TOKEN':
-                document.querySelector('meta[name="csrf-token"]').content
+                document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': "application/json"
         },
-        body: formDate
+        body: formData
     })
-    .then(response=>response.json())
-    .then(success=>
+    .then( async (response) =>
         {
-            
-            console.log(success);
+            const dataCaught = await response.json();
+
+            if(!response.ok)
+                {
+                    console.log(dataCaught.errors);
+                    return;
+                }
         })
+    
     .catch(error=>console.error(error));
 
 
@@ -75,14 +81,21 @@ function registrarse(){
         method: "POST",
         headers: {
             'X-CSRF-TOKEN':
-                document.querySelector('meta[name="csrf-token"]').content
+                document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
         },
         body: getDataForm
     })
-    .then(response=>response.json())
-    .then(success=>{
-        console.log(success);
-    })
+    .then(async (response)=>
+        {
+            const dataCaught = await response.json();
+            if(!response.ok)
+                {
+                    //error 422 caught in here when the validation fails
+                    console.log(response.errors);
+                }
+        })
+
     .catch(error=> {
         console.log(error);
     });

@@ -42,7 +42,7 @@ class UserController extends Controller
     {
         //first we validate all the fields
         $validarRequest = $request->validated();
-        //do any other logic to the params before insenting them
+        //do any other logic to the params before inserting them
         $validarRequest['password'] = bcrypt($validarRequest['password']);
         //to make an insertion into the db, throws a json with error 422 if it fails
         $insertarEnBase = User::create($validarRequest);
