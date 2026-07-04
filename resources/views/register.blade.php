@@ -53,6 +53,7 @@
                         class="block w-full rounded-lg border-[1.5px] border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#29B6F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#29B6F6]/20"
                     >
                 </div>
+                <p id="errorName" class = "text-red-500"></p>
             </div>
 
             {{-- Email --}}
@@ -72,6 +73,7 @@
                         class="block w-full rounded-lg border-[1.5px] border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#29B6F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#29B6F6]/20"
                     >
                 </div>
+                <p id="errorEmail" class="text-red-500"></p>
             </div>
 
             {{-- Contraseña --}}
@@ -90,6 +92,7 @@
                         class="block w-full rounded-lg border-[1.5px] border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#29B6F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#29B6F6]/20"
                     >
                 </div>
+                <p id="errorPassword" class="text-red-500"></p>
             </div>
 
             {{-- Confirmar contraseña --}}
@@ -108,6 +111,8 @@
                         class="block w-full rounded-lg border-[1.5px] border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#29B6F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#29B6F6]/20"
                     >
                 </div>
+                <p id="errorPasswordConfirm" class="text-red-500"></p>
+
             </div>
 
             <button

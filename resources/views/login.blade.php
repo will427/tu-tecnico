@@ -32,6 +32,7 @@
                         placeholder="tu@correo.com"
                         class="block w-full rounded-lg border-[1.5px] border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#29B6F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#29B6F6]/20"
                     >
+                    <p id="errorEmail" class="text-red-500"></p>
                 </div>
             </div>
 
@@ -54,6 +55,7 @@
                         placeholder="••••••••"
                         class="block w-full rounded-lg border-[1.5px] border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#29B6F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#29B6F6]/20"
                     >
+                    <p id="errorPassword" class="text-red-500"></p>
                 </div>
             </div>
 
@@ -75,6 +77,7 @@
             >
                 Iniciar sesión
             </button>
+            <p id="loginCredencials" class="text-red-500"></p>
         </form>
     </div>
 @endsection

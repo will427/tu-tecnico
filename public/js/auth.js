@@ -1,5 +1,13 @@
 'use strict';
 const userTypeBtns = document.getElementById('userTypeBtns');
+const errorName = document.getElementById('errorName');
+const errorEmail = document.getElementById('errorEmail');
+const errorPassword = document.getElementById('errorPassword');
+const errorConfirmPassword = document.getElementById('errorPasswordConfirm');
+const loginCredencials = document.getElementById('loginCredencials');
+//login error messages
+const emailLogin = document.getElementById('errorEmail');
+const passwordLogin = document.getElementById('errorPassword');
 let typeUser = 'client';
 userTypeBtns.addEventListener('change', function(e)
 {
@@ -15,62 +23,48 @@ userTypeBtns.addEventListener('change', function(e)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //FUNCTIONS GO FROM HERE
 
-
-
-
-    function iniciarSesion(event)
+function iniciarSesion()
+{
+    const form = document.getElementById('formLogin');
+    const formData = new FormData(form);
+    fetch(form.getAttribute('action'),
     {
-    const formLogin = document.getElementById('formLogin');
-    const formData = new FormData(formLogin);
-    fetch(formLogin.getAttribute('action'),{
         method: 'POST',
-        headers:{
-            'X-CSRF-TOKEN':
+        headers: {'X-CSRF-TOKEN':
                 document.querySelector('meta[name="csrf-token"]').content,
-                'Accept': "application/json"
-        },
+                'Accept': 'application/json'},
         body: formData
     })
-    .then( async (response) =>
-        {
-            const dataCaught = await response.json();
+    .then(async (response)=> {
+        const data = await response.json();
+        if(!response.ok)
+            {
+                //this section is only here for the request validation
+                const dataErrors = data.errors;
+                emailLogin.textContent = dataErrors?.email?.[0]? dataErrors.email[0]: '';
+                passwordLogin.textContent = dataErrors?.password?.[0]? dataErrors.password[0]: '';
+                loginCredencials.textContent = dataErrors?.message?data.errors.message:'';
 
-            if(!response.ok)
+            }else
                 {
-                    console.log(dataCaught.errors);
-                    return;
+                    //section for catching the auth::attempt and other messages
+                    console.log(data.message);
+                    emailLogin.textContent = '';
+                    passwordLogin.textContent = '';
+                    loginCredencials.textContent = '';
+                    
+
                 }
-        })
-    
-    .catch(error=>console.error(error));
+        
 
-
+    })
+    .catch(error=> console.log(error))
 }
+
+
+
 
 function registrarse(){
 
@@ -90,9 +84,28 @@ function registrarse(){
         {
             const dataCaught = await response.json();
             if(!response.ok)
-                {
+                {   
                     //error 422 caught in here when the validation fails
-                    console.log(response.errors);
+                    let errors = dataCaught.errors;
+                    /************* 
+                    //errors?.name?.[0]
+                    //If errors exists
+                    //AND errors.name exists (usually an array)
+                    //THEN take the first item [0]
+                    **************/
+                    errorName.textContent = errors?.name?.[0] ? errors.name[0]: '';
+                    errorEmail.textContent = errors?.email?.[0] ? errors.email[0]: '';
+                    errorPassword.textContent = errors?.password?.[0]? errors.password[0]: '';
+                    errorConfirmPassword.textContent = errors?.password_confirmation?.[0]? errors.password_confirmation: '';
+                    console.log(errors);
+                    return;
+                }else
+                {
+                    errorName.textContent = '';
+                    errorEmail.textContent = '';
+                    errorPassword.textContent = '';
+                    errorConfirmPassword.textContent = '';
+                    alert('user created successfully');
                 }
         })
 
